@@ -132,16 +132,6 @@ class PdoMaps(Mapping):
         :param cob_base:
         """
         self.maps: Dict[int, "PdoMap"] = {}
-        for map_no in range(512):
-            if com_offset + map_no in pdo_node.node.object_dictionary:
-                new_map = PdoMap(
-                    pdo_node,
-                    pdo_node.node.sdo[com_offset + map_no],
-                    pdo_node.node.sdo[map_offset + map_no])
-                # Generate default COB-IDs for predefined connection set
-                if cob_base is not None and map_no < 4:
-                    new_map.predefined_cob_id = cob_base + map_no * 0x100 + pdo_node.node.id
-                self.maps[map_no + 1] = new_map
 
     def __getitem__(self, key: int) -> "PdoMap":
         return self.maps[key]
