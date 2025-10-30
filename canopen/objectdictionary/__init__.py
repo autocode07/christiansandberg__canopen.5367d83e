@@ -389,15 +389,15 @@ class ODVariable:
             # Is this correct?
             return data.rstrip(b"\x00").decode("utf_16_le", errors="ignore")
         elif self.data_type in self.STRUCT_TYPES:
+            # Just return the data as is
+            return data
+        else:
             try:
                 value, = self.STRUCT_TYPES[self.data_type].unpack(data)
                 return value
             except struct.error:
                 raise ObjectDictionaryError(
                     "Mismatch between expected and actual data size")
-        else:
-            # Just return the data as is
-            return data
 
     def encode_raw(self, value: Union[int, float, str, bytes, bytearray]) -> bytes:
         if isinstance(value, (bytes, bytearray)):
